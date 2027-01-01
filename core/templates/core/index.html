@@ -1,0 +1,155 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- HERO SECTION -->
+<header class="container pt-5 pb-0 text-center reveal">
+    <div class="d-flex flex-column align-items-center">
+        
+        <!-- Profile Picture -->
+        <div class="profile-avatar-wrapper mb-4">
+            {% if profile.avatar_url %}
+                <img src="{% static profile.avatar_url %}" alt="{{ profile.name }}" class="profile-avatar">
+            {% else %}
+                <div class="profile-avatar d-flex align-items-center justify-content-center bg-dark text-secondary">
+                    <span class="small">[Foto Perfil]</span>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Your name and job role -->
+        <h1 class="text-mint fw-bold display-5 mb-2">{{ profile.name }}</h1>
+        <p class="text-light fs-5 mb-4" data-en="{{ profile.role_en }}" data-es="{{ profile.role_es }}">
+            {{ profile.role_es }}
+        </p>
+
+    </div>
+</header>
+
+<!-- Timeline -->
+<div class="container pb-0 timeline-container">
+
+    <!-- Starting the timeline with an arrow -->
+    <div class="row align-items-center pb-4">
+        <div class="col-10 col-md-5 order-1"></div>
+        <div class="col-2 col-md-2 order-2 d-flex justify-content-center">
+            <div class="timeline-arrow text-coral pt-0">
+                <svg width="26" height="18" viewBox="4 6 16 12" fill="currentColor" aria-hidden="true">
+                    <path d="M4 6h16l-8 12z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="d-none d-md-block col-md-5 order-3"></div>
+    </div>
+
+    <!-- Generate additional sections using timeline_items in views.py -->
+    {% for item in timeline_items %}
+    <div id="{{ item.id }}" class="row timeline-item align-items-center mb-0 reveal">
+        
+        <!-- Text content column -->
+        <div class="col-10 col-md-5 order-1 {% if forloop.counter|divisibleby:2 %}order-md-3 text-md-start ps-md-4 pe-4 pe-md-0{% else %}order-md-1 text-md-end pe-4{% endif %} py-4">
+            <h2 class="text-mint fw-bold mb-3" data-en="{{ item.title_en }}" data-es="{{ item.title_es }}">{{ item.title_es }}</h2>
+            <p class="text-light" data-en="{{ item.desc_en }}" data-es="{{ item.desc_es }}">{{ item.desc_es }}</p>
+            
+            <!-- Picture column on the mobile view -->
+            <div class="d-md-none mt-3">
+                {% if item.img_url %}
+                    <img src="{% static item.img_url %}" alt="{{ item.title_es }}" class="img-fluid rounded border border-secondary">
+                {% else %}
+                    <div class="placeholder-img rounded border border-secondary d-flex align-items-center justify-content-center">
+                        <span class="text-secondary small">{{ item.img_placeholder }}</span>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Center column -->
+        <div class="col-2 col-md-2 order-2 order-md-2 d-flex justify-content-center align-items-center">
+            <div class="timeline-arrow text-coral">
+                <svg width="26" height="18" viewBox="4 6 16 12" fill="currentColor" aria-hidden="true">
+                    <path d="M4 6h16l-8 12z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Picture column on desktop view -->
+        <div class="d-none d-md-block col-md-5 {% if forloop.counter|divisibleby:2 %}order-md-1 pe-4{% else %}order-md-3 ps-4{% endif %} py-4">
+            {% if item.img_url %}
+                <img src="{% static item.img_url %}" alt="{{ item.title_es }}" class="img-fluid rounded border border-secondary">
+            {% else %}
+                <div class="placeholder-img rounded border border-secondary d-flex align-items-center justify-content-center">
+                    <span class="text-secondary">{{ item.img_placeholder }}</span>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+    {% endfor %}
+
+    <!-- End of the timeline -->
+    <div class="row align-items-center pt-3">
+        <div class="col-10 col-md-5 order-1"></div>
+        <div class="col-2 col-md-2 order-2 d-flex justify-content-center">
+            <div class="timeline-arrow text-coral pt-0">
+                <svg width="26" height="18" viewBox="4 6 16 12" fill="currentColor" aria-hidden="true">
+                    <path d="M4 6h16l-8 12z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="d-none d-md-block col-md-5 order-3"></div>
+    </div>
+
+</div>
+
+<!-- Final section / footer -->
+<footer id="footer-actions" class="container py-5 reveal">
+    <div class="row g-4 justify-content-center text-center mb-5">
+        
+        <!-- Left/Upper Block -->
+        <div class="col-12 col-md-5 px-md-4">
+            <div class="p-4 rounded border border-secondary bg-dark bg-opacity-25 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <h3 class="text-mint fw-bold mb-3" data-en="Curriculum Vitae" data-es="Currículum Vitae">Currículum Vitae</h3>
+                    <p class="text-light mb-4" 
+                       data-en="Check out my full academic background, experience, and technical skills in Harvard format."
+                       data-es="Consulta mi formación académica completa, experiencia y habilidades técnicas en formato Harvard.">
+                        Consulta mi formación académica completa, experiencia y habilidades técnicas en formato Harvard.
+                    </p>
+                </div>
+                <div>
+                    <a href="{% url 'cv' %}" rel="noopener noreferrer" class="btn btn-outline-mint px-4 py-2" data-en="View Harvard CV" data-es="Ver CV Harvard">
+                        Ver CV Harvard
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right/lower block -->
+        <div class="col-12 col-md-5 px-md-4">
+            <div class="p-4 rounded border border-secondary bg-dark bg-opacity-25 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <h3 class="text-mint fw-bold mb-3" data-en="Get in Touch" data-es="Contacto">Contacto</h3>
+                    <p class="text-light mb-4" 
+                       data-en="Interested in collaborating or have a job opportunity? Feel free to send me a message."
+                       data-es="¿Te interesa colaborar o tienes una oportunidad laboral? No dudes en enviarme un mensaje.">
+                        ¿Te interesa colaborar o tienes una oportunidad laboral? No dudes en enviarme un mensaje.
+                    </p>
+                </div>
+                <div>
+                    <a href="mailto:jedfrs@outlook.com" class="btn btn-outline-mint px-4 py-2" data-en="Contact Me" data-es="Contáctame">
+                        Contáctame
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Thank you message, put at the end -->
+    <div class="text-center pt-3 pb-4">
+        <h2 class="text-mint fw-bold" data-en="Thank you for your time and attention!" data-es="¡Muchas gracias por tu tiempo y atención!">
+            ¡Muchas gracias por tu tiempo y atención!
+        </h2>
+    </div>
+</footer>
+{% endblock %}

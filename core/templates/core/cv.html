@@ -1,0 +1,185 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ cv.name }} - CV</title>
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="bg-black text-light cv-page">
+
+    <!-- Top actions bar (d-print-none is used to hide it when printing the page) -->
+    <nav class="navbar navbar-dark bg-black sticky-top border-bottom border-secondary border-opacity-50 py-2 d-print-none">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="{% url 'index' %}" class="btn btn-sm btn-outline-secondary text-light" data-en="← Back to Index" data-es="← Volver al Índice">
+                ← Back to Portfolio
+            </a>
+            <div class="d-flex gap-2">
+                <button type="button" id="cv-lang-btn" class="btn btn-sm btn-outline-mint px-3" onclick="toggleCvLang()">
+                    Español
+                </button>
+                <button type="button" class="btn btn-sm btn-mint px-3 fw-bold" onclick="window.print()" data-en="Print / Save PDF" data-es="Imprimir / Guardar PDF">
+                    Print / Save PDF
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CV document starts here -->
+    <main class="container my-4 my-md-5 cv-sheet p-4 p-md-5 rounded border border-secondary border-opacity-50">
+        
+        <!-- HEADER -->
+        <header class="mb-4">
+            <h1 class="fw-bold mb-1 cv-name text-mint">{{ cv.name }}</h1>
+            <p class="fw-semibold mb-2 cv-role text-uppercase" data-en="{{ cv.role_en }}" data-es="{{ cv.role_es }}">
+                {{ cv.role_en }}
+            </p>
+            <div class="d-flex flex-wrap gap-3 small cv-contact">
+                {% for link in cv.links %}
+                <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="cv-clean-link">
+                    {{ link.label }}
+                </a>
+                {% endfor %}
+            </div>
+        </header>
+
+        <!-- SKILLS -->
+        <section class="mb-4">
+            <h2 class="cv-section-title text-mint" data-en="SKILLS" data-es="HABILIDADES">SKILLS</h2>
+            <div class="row">
+                {% for col in cv.skills_columns %}
+                <div class="col-12 col-md-4">
+                    <ul class="cv-list mb-0">
+                        {% for skill in col %}
+                        <li>
+                            <a href="{{ skill.url }}" class="cv-clean-link" target="_blank" rel="noopener noreferrer" data-en="{{ skill.en }}" data-es="{{ skill.es }}">
+                                {{ skill.en }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- WORK EXPERIENCE -->
+        <section class="mb-4">
+            <h2 class="cv-section-title text-mint" data-en="WORK EXPERIENCE" data-es="EXPERIENCIA LABORAL">WORK EXPERIENCE</h2>
+            {% for job in cv.experience %}
+            <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-baseline">
+                    <strong class="cv-item-title" data-en="{{ job.role_en }}" data-es="{{ job.role_es }}">{{ job.role_en }}</strong>
+                    <span class="fw-bold small">{{ job.period }}</span>
+                </div>
+                <div class="mb-1 cv-company">{{ job.company }}</div>
+                
+                <!-- English Bullets -->
+                <ul class="cv-list mb-0 lang-block-en">
+                    {% for bullet in job.bullets_en %}
+                    <li>{{ bullet }}</li>
+                    {% endfor %}
+                </ul>
+                <!-- Spanish Bullets -->
+                <ul class="cv-list mb-0 lang-block-es d-none">
+                    {% for bullet in job.bullets_es %}
+                    <li>{{ bullet }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="mb-4">
+            <h2 class="cv-section-title text-mint" data-en="EDUCATION" data-es="EDUCACIÓN">EDUCATION</h2>
+            {% for edu in cv.education %}
+            <div class="mb-2">
+                <div class="d-flex justify-content-between align-items-baseline">
+                    <div>
+                        <strong>{{ edu.institution }}:</strong> 
+                        <span data-en="{{ edu.degree_en }}" data-es="{{ edu.degree_es }}">{{ edu.degree_en }}</span>
+                    </div>
+                    <span class="fw-bold small">{{ edu.period }}</span>
+                </div>
+                <ul class="cv-list mb-0">
+                    <li data-en="{{ edu.bullet_en }}" data-es="{{ edu.bullet_es }}">{{ edu.bullet_en }}</li>
+                </ul>
+            </div>
+            {% endfor %}
+        </section>
+
+        <!-- LANGUAGES -->
+        <section class="mb-4">
+            <h2 class="cv-section-title text-mint" data-en="LANGUAGES" data-es="IDIOMAS">LANGUAGES</h2>
+            <ul class="cv-list mb-0">
+                {% for lang in cv.languages %}
+                <li class="d-flex justify-content-between align-items-baseline">
+                    <div>
+                        <strong data-en="{{ lang.name_en }}:" data-es="{{ lang.name_es }}:">{{ lang.name_en }}:</strong>
+                        <span data-en="{{ lang.detail_en }}" data-es="{{ lang.detail_es }}">{{ lang.detail_en }}</span>
+                    </div>
+                    <span class="fw-bold small" data-en="{{ lang.level_en }}" data-es="{{ lang.level_es }}">{{ lang.level_en }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <!-- CERTIFICATES & BADGES -->
+        <section class="mb-0">
+            <h2 class="cv-section-title text-mint" data-en="CERTIFICATES & BADGES" data-es="CERTIFICADOS E INSIGNIAS">CERTIFICATES & BADGES</h2>
+            <div class="row">
+                {% for col in cv.certificates_columns %}
+                <div class="col-12 col-md-4">
+                    {% for group in col %}
+                    <div class="mb-2">
+                        <strong class="d-block">{{ group.issuer }}</strong>
+                        <ul class="cv-list mb-0">
+                            {% for cert in group.items %}
+                            <li>
+                                <a href="{{ cert.url }}" class="cv-clean-link" target="_blank" rel="noopener noreferrer">{{ cert.name }}</a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        let cvLang = localStorage.getItem('preferredLang') || 'en';
+
+        function applyCvLanguage(lang) {
+            cvLang = lang;
+            localStorage.setItem('preferredLang', lang);
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-en][data-es]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`);
+            });
+
+            document.querySelectorAll('.lang-block-en').forEach(el => {
+                el.classList.toggle('d-none', lang !== 'en');
+            });
+            document.querySelectorAll('.lang-block-es').forEach(el => {
+                el.classList.toggle('d-none', lang !== 'es');
+            });
+
+            const btn = document.getElementById('cv-lang-btn');
+            if (btn) btn.textContent = lang === 'en' ? 'Español' : 'English';
+        }
+
+        function toggleCvLang() {
+            applyCvLanguage(cvLang === 'en' ? 'es' : 'en');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => applyCvLanguage(cvLang));
+    </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My CV{% endblock %}</title>
+    
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+    
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- This one is used to set the session as active after language selection -->
+    <script>
+        if (sessionStorage.getItem('langSelected') === 'true') {
+            document.documentElement.classList.add('session-active');
+        }
+    </script>
+</head>
+<body class="bg-black text-light">
+
+    <!-- Language selection screen -->
+    <div id="language-overlay" class="d-flex flex-column justify-content-center align-items-center vh-100 vw-100 position-fixed top-0 start-0 bg-black z-3">
+        <div class="text-center p-4">
+            <h2 class="mb-4 text-mint fw-bold">Select Language / Selecciona tu idioma</h2>
+            <div class="d-flex gap-3 justify-content-center">
+                <button type="button" class="btn btn-outline-mint btn-lg px-4" onclick="selectLanguage('en')">English</button>
+                <button type="button" class="btn btn-outline-mint btn-lg px-4" onclick="selectLanguage('es')">Español</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="opacity-0">
+        
+        <!-- Responsive menu (desktop and mobile versions) -->
+        <nav class="navbar navbar-expand-md navbar-dark bg-black sticky-top border-bottom border-secondary border-opacity-50 py-2">
+            <div class="container">
+                <!-- Index -->
+                <a class="navbar-brand text-mint fw-bold" href="#">&lt;/&gt;</a>
+
+                <!-- Burger Button -->
+                <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#portfolioNavbar" aria-controls="portfolioNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Nav Links and language selector at the end -->
+                <div class="collapse navbar-collapse justify-content-end" id="portfolioNavbar">
+                    <ul class="navbar-nav align-items-md-center gap-md-3 text-center py-2 py-md-0">
+                        <li class="nav-item">
+                            <a class="nav-link text-light" href="#about" data-en="About Me" data-es="Sobre Mí">Sobre Mí</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" href="#stack" data-en="Tech Stack" data-es="Tecnologías">Tecnologías</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" href="#education" data-en="Education" data-es="Educación">Proyectos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" href="#work" data-en="Work Experience" data-es="Experiencia Laboral">Proyectos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" href="#footer-actions" data-en="CV & Contact" data-es="CV y Contacto">CV y Contacto</a>
+                        </li>
+                        <!-- Language selector -->
+                        <li class="nav-item ms-md-2 mt-2 mt-md-0">
+                            <button type="button" id="lang-toggle-btn" class="btn btn-sm btn-outline-mint px-3" onclick="toggleLanguage()">
+                                EN / ES
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        {% block content %}{% endblock %}
+
+        <!-- Footer bar for disclaimers -->
+        <footer class="border-top border-secondary border-opacity-50 py-4 mt-4 text-secondary small">
+            <div class="container">
+                <div class="row align-items-center gy-2 text-center text-md-start">
+                    
+                    <!-- Left Column -->
+                    <div class="col-12 col-md-7">
+                        <p class="mb-1 text-light"
+                           data-en="© 2026 Jesús Flores. All rights reserved on personal content and identity."
+                           data-es="© 2026 Jesús Flores. Todos los derechos reservados sobre el contenido personal e identidad.">
+                            © 2026 Tu Nombre. Todos los derechos reservados sobre el contenido personal e identidad.
+                        </p>
+                        <p class="mb-0"
+                           data-en="Designed & developed by Jesús Flores with assistance from Google Gemini."
+                           data-es="Diseñado y desarrollado por Jesús Flores con apoyo de Google Gemini.">
+                            Diseñado y desarrollado por Tu Nombre con asistencia en maquetación de Google Gemini.
+                        </p>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-12 col-md-5 text-md-end">
+                        <span class="d-inline-block px-3 py-1 rounded border border-secondary border-opacity-50 text-light-emphasis"
+                              data-en="Powered by Python, Django, Bootstrap 5 & CI/CD pipelines on GitHub Actions"
+                              data-es="Desarrollado con Python, Django, Bootstrap 5 y flujos CI/CD en GitHub Actions">
+                            Desarrollado con Python, Django, Bootstrap 5 y GitHub Actions
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Bootstrap 5.3.3 JS Bundle -->
+    <script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+    <!-- Main script for language selection and animations -->
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

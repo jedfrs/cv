@@ -1,0 +1,232 @@
+:root {
+    --color-mint: #5ce1a6;
+    --color-coral: #ff5757;
+    --bg-dark: #0a0a0a;
+}
+
+body {
+    font-family: 'Fira Code', monospace;
+    background-color: var(--bg-dark) !important;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* If session is active, don't display the language overlay (for reload purposes) */
+html.session-active #language-overlay {
+    display: none !important;
+}
+
+html.session-active #main-content {
+    opacity: 1 !important;
+    transition: none !important;
+}
+
+/* Extra space so that the sticky menu doesn't cover the content */
+[id] {
+    scroll-margin-top: 75px;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--color-mint) !important;
+}
+
+.text-mint {
+    color: var(--color-mint);
+}
+
+.btn-outline-mint {
+    color: var(--color-mint);
+    border-color: var(--color-mint);
+    transition: all 0.3s ease;
+}
+
+.btn-outline-mint:hover {
+    background-color: var(--color-mint);
+    color: #000;
+}
+
+/* Language overlay in */
+#language-overlay {
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+/* Language overlay out */
+#language-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Main content in */
+#main-content {
+    transition: opacity 0.8s ease;
+}
+
+/* A frame for the profile picture */
+.profile-avatar {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid var(--color-mint);
+    box-shadow: 0 0 25px rgba(92, 225, 166, 0.2);
+}
+
+/* Timeline colors */
+.text-coral {
+    color: var(--color-coral);
+}
+
+/* Container for the timeline bar */
+.timeline-container {
+    position: relative;
+}
+
+/* Workaround to keep the timeline bars between sections */
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 8px;  /* Adjusts the space between the arrow and the bar */
+    right: calc(8.333% - 3px);
+    width: 6px;
+    background-color: var(--color-coral);
+    border-radius: 3px;
+    z-index: 1;
+}
+
+@media (min-width: 768px) {
+    .timeline-container::before {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%); /* Centers the timeline in the desktop view */
+    }
+}
+
+.timeline-item {
+    min-height: 280px;
+}
+
+/* Floating arrow */
+.timeline-arrow {
+    position: relative;
+    z-index: 2;
+    padding: 8px 0;
+    line-height: 0;
+}
+
+/* Workaround for the bar/arrow spacing at the start of the timeline */
+.timeline-container > .row:first-child .timeline-arrow {
+    padding-bottom: 0;
+    background-color: transparent;
+}
+
+/* Workaround for the bar/arrow spacing at the end of the timeline */
+.timeline-container > .row:last-child .timeline-arrow {
+    padding-bottom: 0;
+    background-color: transparent;
+}
+
+/* Placeholder for pictures in case you don't upload anything or they don't load */
+.placeholder-img {
+    width: 100%;
+    height: 200px;
+    background-color: #141414;
+}
+
+/* Scroll animation for the content */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= CV Page styles ================= */
+.btn-mint {
+    background-color: var(--color-mint);
+    color: #000;
+    border-color: var(--color-mint);
+}
+
+.btn-mint:hover {
+    background-color: #48c991;
+    color: #000;
+}
+
+.cv-sheet {
+    max-width: 900px;
+    background-color: #111111;
+}
+
+.cv-section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border-bottom: 1.5px solid var(--color-mint);
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+}
+
+.cv-list {
+    padding-left: 1.2rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+/* Clean links are less distracting and easier to read */
+.cv-clean-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.cv-clean-link:hover {
+    color: var(--color-mint);
+    text-decoration: none;
+}
+
+/* Print rules to make the document white with dark text */
+@media print {
+    @page {
+        margin: 0.5in;
+        size: letter;
+    }
+
+    body.cv-page {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-family: Georgia, 'Times New Roman', serif !important;
+    }
+
+    .cv-sheet {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .cv-name,
+    .cv-section-title {
+        color: #000000 !important;
+    }
+
+    .cv-section-title {
+        border-bottom: 1.5px solid #000000 !important;
+    }
+
+    .cv-clean-link {
+        color: #000000 !important;
+        text-decoration: none !important;
+    }
+}
