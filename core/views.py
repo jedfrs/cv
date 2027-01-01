@@ -65,7 +65,7 @@ def cv_view(request):
         'role_en': 'SYSADMIN & NETWORK MANAGER',
         'role_es': 'ADMINISTRADOR DE SISTEMAS Y REDES',
         'links': [
-            {'label': 'jedfrs.github.io', 'url': 'https://jedfrs.github.io'},
+            {'label': 'github.com/jedfrs', 'url': 'https://github.com/jedfrs'},
             {'label': 'credly.com/users/jedfrs', 'url': 'https://credly.com/users/jedfrs'},
             {'label': 'jedfrs@outlook.com', 'url': 'mailto:jedfrs@outlook.com'},
         ],
