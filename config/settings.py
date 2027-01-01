@@ -7,7 +7,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Django secret key
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-temp-key-local-development-12345')
 
-DEBUG = True
+# Detect if running in the debug environment
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
