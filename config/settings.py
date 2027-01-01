@@ -67,7 +67,12 @@ USE_I18N = True
 USE_TZ = True
 
 # Static files (CSS, JS, pictures)
-STATIC_URL = '/static/'
+# Check for github actions or default to local
+if os.environ.get('GITHUB_ACTIONS') == 'true':
+    FORCE_SCRIPT_NAME = '/cv'
+    STATIC_URL = '/cv/static/'
+else:
+    STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
