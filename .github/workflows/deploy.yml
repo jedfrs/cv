@@ -33,6 +33,7 @@ jobs:
         run: |
           python manage.py collectstatic --noinput
           python manage.py distill-local --force public
+          cp -r staticfiles public/static
 
       - name: Upload the artifact
         uses: actions/upload-pages-artifact@v3
